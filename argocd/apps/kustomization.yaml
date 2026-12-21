@@ -14,3 +14,4 @@ resources:
   - palworld.yaml
   - timer.yaml
   - portfolio.yaml
+  - cert-manager.yaml
