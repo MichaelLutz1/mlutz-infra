@@ -15,3 +15,4 @@ resources:
   - timer.yaml
   - portfolio.yaml
   - cert-manager.yaml
+  - traefik.yaml

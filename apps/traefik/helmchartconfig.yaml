@@ -1,0 +1,19 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    additionalArguments:
+      - "--entryPoints.web.asDefault=true"
+      - "--entryPoints.websecure.asDefault=true"
+      - "--entryPoints.public.http.tls=true"
+
+    ports:
+      public:
+        port: 9443
+        exposedPort: 8443
+        protocol: TCP
+        expose:
+          default: true
