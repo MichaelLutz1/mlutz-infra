@@ -8,3 +8,5 @@ resources:
   - ts-ingress.yaml
   - public-ingress.yaml
   - networkpolicy.yaml
+  - proxy-service.yaml
+  - internal-ingress.yaml
