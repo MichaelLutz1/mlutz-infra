@@ -16,3 +16,4 @@ resources:
   - portfolio.yaml
   - cert-manager.yaml
   - traefik.yaml
+  - cloudflare-ddns.yaml
