@@ -8,6 +8,10 @@ spec:
     deployment:
       kind: DaemonSet
 
+    service:
+      spec:
+        externalTrafficPolicy: Local
+
     additionalArguments:
       - "--entryPoints.web.asDefault=true"
       - "--entryPoints.websecure.asDefault=true"
