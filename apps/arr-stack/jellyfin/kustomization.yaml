@@ -6,3 +6,4 @@ resources:
   - deployment.yaml
   - ingress.yaml
   - ts-ingress.yaml
+  - public-ingress.yaml

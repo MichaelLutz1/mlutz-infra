@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jellyfin-public
+  namespace: arr-stack
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    traefik.ingress.kubernetes.io/router.entrypoints: public
+spec:
+  ingressClassName: traefik
+
+  tls:
+    - hosts:
+        - jellyfin.michaellutz.org
+      secretName: jellyfin-public-tls
+
+  rules:
+    - host: jellyfin.michaellutz.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: jellyfin-service
+                port:
+                  number: 8096
