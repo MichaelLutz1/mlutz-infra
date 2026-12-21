@@ -20,10 +20,6 @@ spec:
             matchLabels:
               app.kubernetes.io/name: traefik
 
-        - podSelector:
-            matchLabels:
-              app: seerr
-
       ports:
         - protocol: TCP
           port: 8096
