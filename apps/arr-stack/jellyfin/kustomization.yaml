@@ -7,3 +7,4 @@ resources:
   - ingress.yaml
   - ts-ingress.yaml
   - public-ingress.yaml
+  - networkpolicy.yaml
