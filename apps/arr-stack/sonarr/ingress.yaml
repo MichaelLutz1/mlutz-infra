@@ -4,6 +4,8 @@ metadata:
   name: sonarr-lan
   namespace: arr-stack
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Show Searcher
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app=sonarr"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - sonarr.home.michaellutz.org
   rules:
-    - host: sonarr.home.arpa
+    - host: sonarr.home.michaellutz.org
       http:
         paths:
           - path: /

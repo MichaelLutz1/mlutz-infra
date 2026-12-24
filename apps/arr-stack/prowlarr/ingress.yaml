@@ -4,6 +4,8 @@ metadata:
   name: prowlarr-lan
   namespace: arr-stack
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Indexer Manager
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app=prowlarr"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - prowlarr.home.michaellutz.org
   rules:
-    - host: prowlarr.home.arpa
+    - host: prowlarr.home.michaellutz.org
       http:
         paths:
           - path: /

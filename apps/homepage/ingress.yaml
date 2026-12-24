@@ -6,6 +6,8 @@ metadata:
   labels:
     app.kubernetes.io/name: homepage
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Dynamically Detected Homepage
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Cluster Management
@@ -13,8 +15,11 @@ metadata:
     gethomepage.dev/name: Homepage
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - homepage.home.michaellutz.org
   rules:
-    - host: "homepage.home.arpa"
+    - host: homepage.home.michaellutz.org
       http:
         paths:
           - path: "/"

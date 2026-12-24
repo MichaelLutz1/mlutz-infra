@@ -4,6 +4,8 @@ metadata:
   name: headlamp-lan
   namespace: arr-stack
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Cluster management UI for Kubernetes.
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Cluster Management
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app.kubernetes.io/name=headlamp"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - headlamp.home.michaellutz.org
   rules:
-    - host: headlamp.home.arpa
+    - host: headlamp.home.michaellutz.org
       http:
         paths:
           - path: /

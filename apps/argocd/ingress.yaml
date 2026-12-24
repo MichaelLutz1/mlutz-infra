@@ -4,6 +4,8 @@ metadata:
   name: argocd-lan
   namespace: argocd
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: CI/CD UI
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Cluster Management
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app.kubernetes.io/name=argocd-server"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - argocd.home.michaellutz.org
   rules:
-    - host: argocd.home.arpa
+    - host: argocd.home.michaellutz.org
       http:
         paths:
           - path: /

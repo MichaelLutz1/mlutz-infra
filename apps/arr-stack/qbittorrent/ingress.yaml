@@ -4,6 +4,8 @@ metadata:
   name: qbitt-lan
   namespace: arr-stack
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Torrent Client
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app=qbittorrent"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - qbittorrent.home.michaellutz.org
   rules:
-    - host: qbittorrent.home.arpa
+    - host: qbittorrent.home.michaellutz.org
       http:
         paths:
           - path: /

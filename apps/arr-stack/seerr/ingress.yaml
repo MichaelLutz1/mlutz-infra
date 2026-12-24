@@ -4,6 +4,8 @@ metadata:
   name: seerr-lan
   namespace: arr-stack
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Movie Searcher
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app=seerr"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - seerr.home.michaellutz.org
   rules:
-    - host: seerr.home.arpa
+    - host: seerr.home.michaellutz.org
       http:
         paths:
           - path: /

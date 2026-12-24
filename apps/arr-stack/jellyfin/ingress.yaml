@@ -4,6 +4,8 @@ metadata:
   name: jellyfin-lan
   namespace: arr-stack
   annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
     gethomepage.dev/description: Media Viewer
     gethomepage.dev/enabled: "true"
     gethomepage.dev/group: Media
@@ -12,8 +14,11 @@ metadata:
     gethomepage.dev/pod-selector: "app=jellyfin"
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - jellyfin.home.michaellutz.org
   rules:
-    - host: jellyfin.home.arpa
+    - host: jellyfin.home.michaellutz.org
       http:
         paths:
           - path: /
