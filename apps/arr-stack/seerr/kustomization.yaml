@@ -6,5 +6,6 @@ resources:
   - deployment.yaml
   - ingress.yaml
   - ts-ingress.yaml
+  - networkpolicy.yaml
   # Enable after verifying the upgraded Seerr instance and authentication.
   # - public-ingress.yaml
