@@ -19,16 +19,20 @@ data:
   custom.js: ""
   bookmarks.yaml: |
     - Developer:
-        - Github:
+        - Infra:
             - icon: github.png
               href: https://github.com/MichaelLutz1/mlutz-infra
               description: Infra Repo
+        - Infra-Private:
+            - icon: github.png
+              href: https://github.com/MichaelLutz1/mlutz-infra-private
+              description: Private Infra Repo
         - Proton:
             - icon: proton-vpn.png
               href: https://account.proton.me/u/4/vpn/dashboardV2
         - Cloudflare:
             - icon: cloudflare.png
-              href: https://dash.cloudflare.com/d89cca3c29773542d0c4440e0d708b2f/one/networks/connectors
+              href: https://dash.cloudflare.com/d89cca3c29773542d0c4440e0d708b2f/domains/overview
               description: Cloudflare Zero Trust
         - Tailscale:
             - icon: tailscale.png
