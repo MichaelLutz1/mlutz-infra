@@ -19,6 +19,19 @@ data:
   custom.js: ""
   bookmarks.yaml: |
     - Developer:
+        - Cloudflare:
+            - icon: cloudflare.png
+              href: https://dash.cloudflare.com/d89cca3c29773542d0c4440e0d708b2f/domains/overview
+              description: Cloudflare Zero Trust
+        - Beryl:
+            - icon: glinet-dark.png
+              href: http://192.168.8.1/#/internet
+        - Proton:
+            - icon: proton-vpn.png
+              href: https://account.proton.me/u/4/vpn/dashboardV2
+        - Tailscale:
+            - icon: tailscale.png
+              href: https://console.tailscale.com/admin/machines
         - Infra:
             - icon: github.png
               href: https://github.com/MichaelLutz1/mlutz-infra
@@ -27,19 +40,6 @@ data:
             - icon: github.png
               href: https://github.com/MichaelLutz1/mlutz-infra-private
               description: Private Infra Repo
-        - Proton:
-            - icon: proton-vpn.png
-              href: https://account.proton.me/u/4/vpn/dashboardV2
-        - Cloudflare:
-            - icon: cloudflare.png
-              href: https://dash.cloudflare.com/d89cca3c29773542d0c4440e0d708b2f/domains/overview
-              description: Cloudflare Zero Trust
-        - Tailscale:
-            - icon: tailscale.png
-              href: https://console.tailscale.com/admin/machines
-        - Beryl:
-            - icon: glinet-dark.png
-              href: http://192.168.8.1/#/internet
   services.yaml: |
   widgets.yaml: |
     - kubernetes:
