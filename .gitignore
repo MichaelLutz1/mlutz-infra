@@ -1,4 +1,5 @@
 secret.yaml
+*-secret.yaml
 AGENTS.md
 *.conf
 TODOS.txt

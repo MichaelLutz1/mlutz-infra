@@ -1,20 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: palworld
+  name: root-private
   namespace: argocd
 spec:
   project: default
-
   source:
-    repoURL: https://github.com/MichaelLutz1/mlutz-infra.git
+    repoURL: https://github.com/MichaelLutz1/mlutz-infra-private.git
     targetRevision: main
-    path: apps/palworld
-
+    path: argocd/apps
   destination:
     server: https://kubernetes.default.svc
-    namespace: palworld
-
+    namespace: argocd
   syncPolicy:
-    syncOptions:
-      - CreateNamespace=true
+    automated:
+      prune: true
+      selfHeal: true
